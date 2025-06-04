@@ -12,16 +12,16 @@ import SwiftUI
 struct SplashScreenView: View {
     var body: some View {
         ZStack {
-            Color.green.opacity(0.3).ignoresSafeArea()
+            Color.white.opacity(0.3).ignoresSafeArea()
             VStack {
                 Spacer()
-                Image(systemName: "leaf.circle.fill")
+                Image("logo")
                     .resizable()
                     .scaledToFit()
-                    .frame(width: 120, height: 120)
-                    .foregroundColor(.green)
-                    .padding(.bottom, 20)
-                Text("Banalyze")
+                    .frame(width: 180, height: 180)
+                    .foregroundColor(.white)
+                    .padding(.bottom, 2)
+                Text("banalyze")
                     .font(.largeTitle)
                     .fontWeight(.bold)
                     .foregroundColor(.black.opacity(0.8))

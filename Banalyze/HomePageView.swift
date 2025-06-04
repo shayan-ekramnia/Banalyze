@@ -5,13 +5,21 @@
 //  Created by Shayan Ekramnia on 27/05/25.
 //
 
-import Foundation
-
 import SwiftUI
 
 struct HomePageView: View {
     let foodItems: [FoodItem]
     
+    @State private var searchText: String = ""
+    
+    private var filteredItems: [FoodItem] {
+        if searchText.isEmpty {
+            return foodItems
+        } else {
+            return foodItems.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
+        }
+    }
+
     private var gridItemLayout: [GridItem] {
         #if os(iOS)
         if UIDevice.current.userInterfaceIdiom == .pad || UIScreen.main.bounds.width > 400 {
@@ -30,10 +38,10 @@ struct HomePageView: View {
                 Text("Select Food to Analyze")
                     .font(.title2)
                     .fontWeight(.bold)
-                    .padding([.horizontal, .top])
+                    .padding([.horizontal, ])
 
                 LazyVGrid(columns: gridItemLayout, spacing: 20) {
-                    ForEach(foodItems) { item in
+                    ForEach(filteredItems) { item in
                         NavigationLink(value: item) {
                             FoodItemCard(foodItem: item)
                         }
@@ -43,10 +51,11 @@ struct HomePageView: View {
                 .padding()
             }
         }
-        .navigationTitle("Banalyze Home")
+        .navigationTitle("Banalyze")
         .navigationDestination(for: FoodItem.self) { foodItem in
             ScanPageView(foodItem: foodItem)
         }
+        .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search food...")
         .background(Color(.systemGroupedBackground).ignoresSafeArea())
     }
 }

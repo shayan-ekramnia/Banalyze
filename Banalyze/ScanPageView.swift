@@ -37,10 +37,10 @@ struct ScanPageView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Text("Scan \(foodItem.name)")
-                .font(.title2).bold()
-                .padding(.top)
-                .padding(.bottom, 10)
+//            Text("Scan \(foodItem.name)")
+//                .font(.title2).bold()
+//                .padding(.top)
+//                .padding(.bottom, 10)
 
             if isCameraActive {
                 // Pass the triggerCapture binding to CameraView
@@ -49,6 +49,7 @@ struct ScanPageView: View {
                     .cornerRadius(12)
                     .shadow(radius: 5)
                     .padding(.horizontal)
+                    .padding(.top, 40)
                     .onAppear {
                         classifier.setup(modelName: foodItem.modelName, foodDisplayName: foodItem.name)
                     }
@@ -70,25 +71,25 @@ struct ScanPageView: View {
             }
             
             // "Scan Now" Button
-            Button(action: {
-                if !classifier.isLoading { // Prevent multiple rapid scans
-                    triggerCapture = true // Set the trigger for CameraView
-                }
-            }) {
-                HStack {
-                    Image(systemName: "camera.circle.fill")
-                    Text(classifier.isLoading ? "Analyzing..." : "Scan Now")
-                }
-                .fontWeight(.semibold)
-                .frame(maxWidth: .infinity)
-                .padding()
-                .background(classifier.isLoading ? Color.gray : Color.blue) // Change color when loading
-                .foregroundColor(.white)
-                .cornerRadius(10)
-            }
-            .padding(.horizontal)
-            .padding(.top, 15)
-            .disabled(classifier.isLoading) // Disable button while loading
+//            Button(action: {
+//                if !classifier.isLoading { // Prevent multiple rapid scans
+//                    triggerCapture = true // Set the trigger for CameraView
+//                }
+//            }) {
+//                HStack {
+//                    Image(systemName: "camera.circle.fill")
+//                    Text(classifier.isLoading ? "Analyzing..." : "Scan Now")
+//                }
+//                .fontWeight(.semibold)
+//                .frame(maxWidth: .infinity)
+//                .padding()
+//                .background(classifier.isLoading ? Color.gray : Color.blue) // Change color when loading
+//                .foregroundColor(.white)
+//                .cornerRadius(10)
+//            }
+//            .padding(.horizontal)
+//            .padding(.top, 15)
+//            .disabled(classifier.isLoading) // Disable button while loading
 
 
             // Results Box
@@ -112,16 +113,44 @@ struct ScanPageView: View {
                     Text(errorMessage).font(.caption).foregroundColor(.gray).multilineTextAlignment(.center).padding(.horizontal)
                     Button("Retry Setup") { // Changed button to retry setup
                         classifier.setup(modelName: foodItem.modelName, foodDisplayName: foodItem.name)
+                        
                     }
-                    .padding(.top, 5).buttonStyle(.borderedProminent)
+                    .padding(.top, 15)
+                    .buttonStyle(.borderedProminent)
+                    .tint(.orange)
                 }
                 .frame(maxWidth: .infinity, minHeight: 150)
                 .padding().background(Color(.secondarySystemGroupedBackground))
                 .cornerRadius(12).shadow(radius: 3).padding()
-            } else {
+            }
+            else {
                 InitialScanPromptBox(foodItem: foodItem)
                     .padding()
             }
+         
+            
+            // "Scan Now" Button
+           
+                Button(action: {
+                    if !classifier.isLoading { // Prevent multiple rapid scans
+                        triggerCapture = true // Set the trigger for CameraView
+                    }
+                }) {
+                    HStack {
+                        Image(systemName: "camera.circle.fill")
+                        Text(classifier.isLoading ? "Analyzing..." : "Scan Now")
+                    }
+                    .fontWeight(.semibold)
+                    .frame(maxWidth: .infinity)
+                    .padding()
+                    .background(classifier.isLoading ? Color.gray : Color.blue) // Change color when loading
+                    .foregroundColor(.white)
+                    .cornerRadius(10)
+                }
+                .padding(.horizontal)
+                .padding(.top, 5)
+                .disabled(classifier.isLoading) // Disable button while loading
+                .padding(.bottom, 30)
             
             Spacer()
         }
@@ -146,6 +175,8 @@ struct ScanPageView: View {
 
 
 // Add this at the end of ScanPageView.swift
+
+
 
 #if DEBUG
 struct ScanPageView_Previews: PreviewProvider {

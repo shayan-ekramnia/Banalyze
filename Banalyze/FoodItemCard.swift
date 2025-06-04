@@ -15,10 +15,10 @@ struct FoodItemCard: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            Image(systemName: foodItem.imageName)
+            Image(foodItem.imageName)
                 .resizable()
                 .aspectRatio(contentMode: .fit)
-                .frame(width: 60, height: 60)
+                .frame(width: 150, height: 150)
                 .foregroundColor(.green)
                 .padding(.top, 15)
             Text(foodItem.name)
@@ -29,7 +29,7 @@ struct FoodItemCard: View {
             Text("Tap to scan")
                 .font(.caption)
                 .foregroundColor(.secondary)
-                .padding(.bottom, 15)
+                .padding(.bottom, 10)
         }
         .frame(maxWidth: .infinity)
         .background(Color(.secondarySystemGroupedBackground))

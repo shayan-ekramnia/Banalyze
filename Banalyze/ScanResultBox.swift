@@ -30,7 +30,7 @@ struct ScanResultBox: View {
             Button(action: { showingMoreInfo = true }) {
                 Text("More Information")
                     .fontWeight(.semibold).frame(maxWidth: .infinity).padding()
-                    .background(Color.green).foregroundColor(.white).cornerRadius(10)
+                    .background(Color.blue).foregroundColor(.white).cornerRadius(10)
             }
         }
         .padding().background(Color(.secondarySystemGroupedBackground))

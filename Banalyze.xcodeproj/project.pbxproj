@@ -252,7 +252,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"Banalyze/Preview Content\"";
-				DEVELOPMENT_TEAM = 88DRMQR8BV;
+				DEVELOPMENT_TEAM = D486LBW29V;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSCameraUsageDescription = "\"Banalyze needs access to your camera to scan and identify food items, providing you with information about their category, ripeness, and other relevant details.\"";
@@ -282,7 +282,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"Banalyze/Preview Content\"";
-				DEVELOPMENT_TEAM = 88DRMQR8BV;
+				DEVELOPMENT_TEAM = D486LBW29V;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSCameraUsageDescription = "\"Banalyze needs access to your camera to scan and identify food items, providing you with information about their category, ripeness, and other relevant details.\"";

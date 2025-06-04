@@ -13,22 +13,26 @@ struct InitialScanPromptBox: View {
     let foodItem: FoodItem
 
     var body: some View {
-        VStack(alignment: .center, spacing: 12) {
+        VStack(alignment: .center, spacing: 20) {
+            
             Image(systemName: foodItem.placeholderScanImageName)
-                .resizable().scaledToFit().frame(width: 60, height: 60)
-                .foregroundColor(.gray).padding(.bottom, 5)
+                .resizable().scaledToFit().frame(width: 90, height: 90)
+                .foregroundColor(.gray).padding(.bottom)
             Text("Ready to Scan \(foodItem.name)")
                 .font(.title3).fontWeight(.semibold)
             Text("Point your camera at the \(foodItem.name.lowercased()) and tap 'Scan Now'.")
                 .font(.subheadline).foregroundColor(.secondary)
                 .multilineTextAlignment(.center).padding(.horizontal)
         }
-        .padding().frame(maxWidth: .infinity, minHeight: 150) // Ensure it takes some space
+//        .frame(height: UIScreen.main.bounds.height * 0.20)
+//        .frame(maxWidth: .infinity, minHeight: 150) // Give it some min height
+//        .padding()
         .background(Color(.secondarySystemGroupedBackground))
-        .cornerRadius(12).shadow(color: Color.black.opacity(0.1), radius: 5, x: 0, y: 2)
+        .cornerRadius(12)
+        .shadow(radius: 3)
+        .padding()
     }
 }
-
 
 // Add this at the end of InitialScanPromptBox.swift
 
