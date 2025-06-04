@@ -16,8 +16,11 @@ struct InitialScanPromptBox: View {
         VStack(alignment: .center, spacing: 20) {
             
             Image(systemName: foodItem.placeholderScanImageName)
-                .resizable().scaledToFit().frame(width: 90, height: 90)
-                .foregroundColor(.gray).padding(.bottom)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 90, height: 90)
+                .foregroundColor(.gray)
+                .padding(.bottom)
             Text("Ready to Scan \(foodItem.name)")
                 .font(.title3).fontWeight(.semibold)
             Text("Point your camera at the \(foodItem.name.lowercased()) and tap 'Scan Now'.")
