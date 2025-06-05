@@ -21,16 +21,9 @@ struct HomePageView: View {
     }
 
     private var gridItemLayout: [GridItem] {
-        #if os(iOS)
-        if UIDevice.current.userInterfaceIdiom == .pad || UIScreen.main.bounds.width > 400 {
-             return [GridItem(.flexible(), spacing: 16), GridItem(.flexible(), spacing: 16)]
-        } else {
-            return [GridItem(.flexible(), spacing: 16)]
-        }
-        #else
         return [GridItem(.flexible(), spacing: 16), GridItem(.flexible(), spacing: 16)]
-        #endif
     }
+
 
     var body: some View {
         ScrollView {

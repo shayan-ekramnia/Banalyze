@@ -5,35 +5,32 @@
 //  Created by Shayan Ekramnia on 27/05/25.
 //
 
-import Foundation
-import SwiftUICore
 import SwiftUI
 
 struct InitialScanPromptBox: View {
     let foodItem: FoodItem
 
     var body: some View {
-        VStack(alignment: .center, spacing: 20) {
-            
-            Image(systemName: foodItem.placeholderScanImageName)
+        VStack(spacing: 12) {
+            Image(systemName: "viewfinder")
                 .resizable()
                 .scaledToFit()
-                .frame(width: 90, height: 90)
+                .frame(width: 50, height: 50)
                 .foregroundColor(.gray)
-                .padding(.bottom)
+
             Text("Ready to Scan \(foodItem.name)")
-                .font(.title3).fontWeight(.semibold)
+                .font(.headline)
+
             Text("Point your camera at the \(foodItem.name.lowercased()) and tap 'Scan Now'.")
-                .font(.subheadline).foregroundColor(.secondary)
-                .multilineTextAlignment(.center).padding(.horizontal)
+                .font(.subheadline)
+                .foregroundColor(.gray)
+                .multilineTextAlignment(.center)
         }
-//        .frame(height: UIScreen.main.bounds.height * 0.20)
-//        .frame(maxWidth: .infinity, minHeight: 150) // Give it some min height
-//        .padding()
-        .background(Color(.secondarySystemGroupedBackground))
-        .cornerRadius(12)
-        .shadow(radius: 3)
-        .padding()
+        .padding(.vertical)
+        .frame(maxWidth: .infinity)
+        .background(Color.white)
+        .cornerRadius(16)
+        .shadow(color: Color.black.opacity(0.05), radius: 6, x: 0, y: 2)
     }
 }
 

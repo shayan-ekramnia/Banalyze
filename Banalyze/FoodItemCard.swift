@@ -5,36 +5,42 @@
 //  Created by Shayan Ekramnia on 27/05/25.
 //
 
-import Foundation
-import SwiftUICore
 import SwiftUI
-
 
 struct FoodItemCard: View {
     let foodItem: FoodItem
 
-    var body: some View {
-        VStack(spacing: 8) {
-            Image(foodItem.imageName)
-                .resizable()
-                .aspectRatio(contentMode: .fit)
-                .frame(width: 150, height: 150)
-                .foregroundColor(.green)
-                .padding(.top, 15)
-            Text(foodItem.name)
-                .font(.headline)
-                .foregroundColor(.primary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-            Text("Tap to scan")
-                .font(.caption)
-                .foregroundColor(.secondary)
-                .padding(.bottom, 10)
+    var backgroundColor: Color {
+        switch foodItem.name.lowercased() {
+        case "banana":
+            return Color.yellow
+        case "avocado":
+            return Color.pink
+        default:
+            return Color.gray
         }
-        .frame(maxWidth: .infinity)
-        .background(Color(.secondarySystemGroupedBackground))
-        .cornerRadius(12)
-        .shadow(color: Color.black.opacity(0.15), radius: 5, x: 0, y: 2)
+    }
+
+    var body: some View {
+        ZStack {
+            backgroundColor
+                .cornerRadius(16)
+                .shadow(color: Color.black.opacity(0.1), radius: 5, x: 0, y: 4)
+
+            VStack(spacing: 12) {
+                Image(foodItem.imageName)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(height: 100)
+                    .padding(.top, 10)
+
+                Text(foodItem.name)
+                    .font(.headline)
+                    .foregroundColor(.white)
+                    .padding(.bottom, 12)
+            }
+        }
+        .frame(height: 180)
     }
 }
 

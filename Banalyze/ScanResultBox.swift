@@ -5,8 +5,6 @@
 //  Created by Shayan Ekramnia on 27/05/25.
 //
 
-import Foundation
-import SwiftUICore
 import SwiftUI
 
 struct ScanResultBox: View {
@@ -15,29 +13,54 @@ struct ScanResultBox: View {
     @Binding var showingMoreInfo: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(alignment: .center, spacing: 12) {
                 Image(systemName: result.imageName)
-                    .resizable().scaledToFit().frame(width: 50, height: 50)
-                    .foregroundColor(.green).padding(8)
-                    .background(Color.green.opacity(0.1)).clipShape(Circle())
-                VStack(alignment: .leading) {
-                    Text(result.categoryName).font(.title3).fontWeight(.semibold)
-                    Text(result.shortDescription).font(.subheadline).foregroundColor(.secondary).lineLimit(2)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 48, height: 48)
+                    .padding(10)
+                    .background(Color.green.opacity(0.1))
+                    .clipShape(Circle())
+                    .foregroundColor(.green)
+                    .frame(maxHeight: .infinity, alignment: .top)
+
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(result.categoryName)
+                        .font(.title3)
+                        .fontWeight(.bold)
+
+                    Text(result.shortDescription)
+                        .font(.subheadline)
+                        .foregroundColor(.secondary)
+                        .lineLimit(2)
                 }
+
                 Spacer()
             }
+
             Button(action: { showingMoreInfo = true }) {
-                Text("More Information")
-                    .fontWeight(.semibold).frame(maxWidth: .infinity).padding()
-                    .background(Color.blue).foregroundColor(.white).cornerRadius(10)
+                HStack {
+                    Spacer()
+                    Text("More Information")
+                        .fontWeight(.semibold)
+                    Image(systemName: "chevron.right")
+                    Spacer()
+                }
+                .padding()
+                .background(Color.yellow)
+                .foregroundColor(.black)
+                .cornerRadius(12)
             }
         }
-        .padding().background(Color(.secondarySystemGroupedBackground))
-        .cornerRadius(12).shadow(color: Color.black.opacity(0.1), radius: 5, x: 0, y: 2)
+        .padding()
+        .frame(maxWidth: .infinity)
+        .background(Color.white)
+        .cornerRadius(16)
+        .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 4)
     }
 }
-
 
 // Add this at the end of ScanResultBox.swift
 
