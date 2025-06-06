@@ -15,7 +15,7 @@ struct FoodItemCard: View {
         case "banana":
             return Color.yellow
         case "avocado":
-            return Color.pink
+            return Color.custompink
         default:
             return Color.gray
         }
