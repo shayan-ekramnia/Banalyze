@@ -52,18 +52,19 @@ struct ScanPageView: View {
                     ProgressView("Analyzing \(foodItem.name)...")
                 } else if let result = classifier.scanResult {
                     VStack {
-                        Spacer()
+                        Spacer(minLength: 16)
                         ScanResultBox(result: result, foodItem: foodItem, showingMoreInfo: $showingMoreInfo)
-                        Spacer()
+                        Spacer(minLength: 16)
                     }
                 } else if let errorMessage = classifier.errorMessage {
-                    // error UI
+                    Text("Error: \(errorMessage)")
                 } else {
                     InitialScanPromptBox(foodItem: foodItem)
                 }
             }
             .frame(height: 220)
             .padding(.horizontal)
+
 
             
             Spacer()
