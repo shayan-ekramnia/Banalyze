@@ -11,57 +11,64 @@ struct ScanResultBox: View {
     let result: ScannedFoodResult
     let foodItem: FoodItem
     @Binding var showingMoreInfo: Bool
-
+    
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            HStack(alignment: .center, spacing: 12) {
-                Image(systemName: result.imageName)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 48, height: 48)
-                    .padding(10)
-                    .background(Color.green.opacity(0.1))
-                    .clipShape(Circle())
-                    .foregroundColor(.green)
-                    .frame(maxHeight: .infinity, alignment: .top)
-
-
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(result.categoryName)
-                        .font(.title3)
-                        .fontWeight(.bold)
-
-                    Text(result.shortDescription)
-                        .font(.subheadline)
-                        .foregroundColor(.secondary)
-                        .lineLimit(2)
+        ZStack {
+            // 🔹 محتوای اصلی باکس
+            VStack(spacing: 12) {
+                HStack(alignment: .center, spacing: 12) {
+                    Image(systemName: result.imageName)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 48, height: 48)
+                        .padding(10)
+                        .background(Color.green.opacity(0.1))
+                        .clipShape(Circle())
+                        .foregroundColor(.green)
+                    
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(result.categoryName)
+                            .font(.headline)
+                        
+                        Text(result.shortDescription)
+                            .font(.subheadline)
+                            .foregroundColor(.gray)
+                            .lineLimit(2)
+                    }
+                    
+                    Spacer()
                 }
-
-                Spacer()
             }
-
-            Button(action: { showingMoreInfo = true }) {
+            .padding(.vertical)
+            .padding(.trailing, 60) // فضا برای دکمه سمت راست
+            .padding(.leading)
+            .background(Color.white)
+            .cornerRadius(16)
+            .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 4)
+            
+            // 🔸 دکمه فلش سمت راست وسط
+            VStack {
+                Spacer()
                 HStack {
                     Spacer()
-                    Text("More Information")
-                        .fontWeight(.semibold)
-                    Image(systemName: "chevron.right")
-                    Spacer()
+                    Button(action: {
+                        showingMoreInfo = true
+                    }) {
+                        Image(systemName: "chevron.right")
+                            .font(.system(size: 18, weight: .bold))
+                            .foregroundColor(.black)
+                            .frame(width: 40, height: 60)
+                            .background(Color.yellow)
+                            .cornerRadius(12)
+                    }
                 }
-                .padding()
-                .background(Color.yellow)
-                .foregroundColor(.black)
-                .cornerRadius(12)
+                Spacer()
             }
+            .padding(.trailing)
         }
-        .padding()
         .frame(maxWidth: .infinity)
-        .background(Color.white)
-        .cornerRadius(16)
-        .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 4)
     }
 }
-
 // Add this at the end of ScanResultBox.swift
 
 #if DEBUG
