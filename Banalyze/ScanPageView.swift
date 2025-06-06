@@ -51,7 +51,11 @@ struct ScanPageView: View {
                 if classifier.isLoading && classifier.scanResult == nil {
                     ProgressView("Analyzing \(foodItem.name)...")
                 } else if let result = classifier.scanResult {
-                    ScanResultBox(result: result, foodItem: foodItem, showingMoreInfo: $showingMoreInfo)
+                    VStack {
+                        Spacer()
+                        ScanResultBox(result: result, foodItem: foodItem, showingMoreInfo: $showingMoreInfo)
+                        Spacer()
+                    }
                 } else if let errorMessage = classifier.errorMessage {
                     // error UI
                 } else {
