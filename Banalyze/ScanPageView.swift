@@ -81,7 +81,7 @@ struct ScanPageView: View {
                 .fontWeight(.semibold)
                 .frame(maxWidth: .infinity)
                 .padding()
-                .background(classifier.isLoading ? Color.gray : Color.blue)
+                .background(classifier.isLoading ? Color.gray : Color.green)
                 .foregroundColor(.white)
                 .cornerRadius(12)
             }
@@ -93,9 +93,16 @@ struct ScanPageView: View {
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showingMoreInfo) {
             if let result = classifier.scanResult {
-                MoreInfoPageView(result: result)
+                MoreInfoPageView(
+                    fruitName: foodItem.name,
+                    ripeness: result.categoryName,
+                    fruitImage: foodItem.cardImageName,
+                    backgroundColor: foodItem.name.lowercased() == "banana" ? Color.yellow : Color.custompink
+                )
             }
         }
+
+
         .onDisappear {
             if !showingMoreInfo {
                 classifier.reset()
@@ -113,10 +120,13 @@ struct ScanPageView: View {
     struct ScanPageView_Previews: PreviewProvider {
         static let sampleFoodItem = FoodItem(
             name: "Banana",
-            imageName: "line.3.crossed.swirl.circle.fill", // Ensure this SF Symbol exists
+            imageName: "line.3.crossed.swirl.circle.fill",
             modelName: "BananaClassifier.mlmodel",
-            placeholderScanImageName: "camera.metering.center.weighted.average" // Ensure this SF Symbol exists
+            placeholderScanImageName: "camera.metering.center.weighted.average",
+            backgroundColorName: "Yellow",         // ← اسم رنگی که توی Assets تعریف کردی
+            cardImageName: "banana"                // ← اسم عکس اصلی کارت
         )
+
         
         static var previews: some View {
             // Scenario 1: Initial state

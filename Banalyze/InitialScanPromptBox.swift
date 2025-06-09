@@ -42,7 +42,9 @@ struct InitialScanPromptBox_Previews: PreviewProvider {
         name: "Avocado",
         imageName: "circle.hexagongrid.fill",
         modelName: "AvocadoModel.mlmodel",
-        placeholderScanImageName: "camera.metering.center.weighted.average"
+        placeholderScanImageName: "camera.metering.center.weighted.average",
+        backgroundColorName: "CustomPink",
+        cardImageName: "avocado"
     )
 
     static var previews: some View {

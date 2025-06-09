@@ -59,10 +59,32 @@ struct HomePageView: View {
 #if DEBUG
 struct HomePageView_Previews: PreviewProvider {
     static let previewFoodItems: [FoodItem] = [
-        FoodItem(name: "Banana", imageName: "line.3.crossed.swirl.circle.fill", modelName: "BananaClassifier.mlmodel", placeholderScanImageName: "camera.metering.center.weighted.average"),
-        FoodItem(name: "Avocado", imageName: "circle.hexagongrid.fill", modelName: "AvocadoClassifier.mlmodel", placeholderScanImageName: "camera.metering.center.weighted.average"),
-        FoodItem(name: "Apple", imageName: "apple.logo", modelName: "AppleClassifier.mlmodel", placeholderScanImageName: "camera.metering.center.weighted.average")
+        FoodItem(
+            name: "Banana",
+            imageName: "line.3.crossed.swirl.circle.fill",
+            modelName: "BananaClassifier.mlmodel",
+            placeholderScanImageName: "camera.metering.center.weighted.average",
+            backgroundColorName: "Yellow",
+            cardImageName: "banana"
+        ),
+        FoodItem(
+            name: "Avocado",
+            imageName: "circle.hexagongrid.fill",
+            modelName: "AvocadoClassifier.mlmodel",
+            placeholderScanImageName: "camera.metering.center.weighted.average",
+            backgroundColorName: "CustomPink",
+            cardImageName: "avocado"
+        ),
+        FoodItem(
+            name: "Apple",
+            imageName: "apple.logo",
+            modelName: "AppleClassifier.mlmodel",
+            placeholderScanImageName: "camera.metering.center.weighted.average",
+            backgroundColorName: "Red",
+            cardImageName: "apple"
+        )
     ]
+
 
     static var previews: some View {
         // It's good to preview HomePageView within a NavigationStack

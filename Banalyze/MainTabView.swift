@@ -2,8 +2,23 @@ import SwiftUI
 
 struct MainTabView: View {
     let foodItems: [FoodItem] = [
-        FoodItem(name: "Banana", imageName: "banana", modelName: "BananaClassifier.mlmodel", placeholderScanImageName: "camera.metering.center.weighted.average"), // Using a more generic icon for banana
-        FoodItem(name: "Avocado", imageName: "avocado", modelName: "AvocadoClassifier.mlmodel", placeholderScanImageName: "camera.metering.center.weighted.average"), // Using a more generic icon for avocado
+        FoodItem(
+            name: "Banana",
+            imageName: "banana",
+            modelName: "BananaClassifier.mlmodel",
+            placeholderScanImageName: "camera.metering.center.weighted.average",
+            backgroundColorName: "Yellow",
+            cardImageName: "banana"
+        ),
+        FoodItem(
+            name: "Avocado",
+            imageName: "avocado",
+            modelName: "AvocadoClassifier.mlmodel",
+            placeholderScanImageName: "camera.metering.center.weighted.average",
+            backgroundColorName: "CustomPink",
+            cardImageName: "avocado"
+        )
+
         // FoodItem(name: "Apple", imageName: "apple.logo", modelName: "AppleClassifier.mlmodel", placeholderScanImageName: "camera.fill"), // Example, ensure apple.logo exists or use system name
     ]
     

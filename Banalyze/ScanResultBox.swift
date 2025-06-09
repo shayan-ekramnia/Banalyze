@@ -84,8 +84,11 @@ struct ScanResultBox_Previews: PreviewProvider {
         name: "Banana",
         imageName: "line.3.crossed.swirl.circle.fill",
         modelName: "BananaModel.mlmodel",
-        placeholderScanImageName: "camera.metering.center.weighted.average"
+        placeholderScanImageName: "camera.metering.center.weighted.average",
+        backgroundColorName: "Yellow",
+        cardImageName: "banana"
     )
+
 
     static var previews: some View {
         ScanResultBox(

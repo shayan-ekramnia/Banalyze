@@ -10,6 +10,10 @@ import SwiftUI
 struct FoodItemCard: View {
     let foodItem: FoodItem
 
+    var backgroundColorName: String { foodItem.backgroundColorName }
+    var cardImageName: String { foodItem.cardImageName }
+
+
     var backgroundColor: Color {
         switch foodItem.name.lowercased() {
         case "banana":
@@ -50,10 +54,13 @@ struct FoodItemCard: View {
 struct FoodItemCard_Previews: PreviewProvider {
     static let sampleFoodItem = FoodItem(
         name: "Preview Banana",
-        imageName: "line.3.crossed.swirl.circle.fill", // Use an actual SF Symbol
+        imageName: "line.3.crossed.swirl.circle.fill",
         modelName: "PreviewBananaModel.mlmodel",
-        placeholderScanImageName: "camera.metering.center.weighted.average"
+        placeholderScanImageName: "camera.metering.center.weighted.average",
+        backgroundColorName: "Yellow",
+        cardImageName: "banana"
     )
+
 
     static var previews: some View {
         FoodItemCard(foodItem: sampleFoodItem)
@@ -65,7 +72,7 @@ struct FoodItemCard_Previews: PreviewProvider {
             name: "Very Long Food Item Name That Might Overflow",
             imageName: "circle.hexagongrid.fill",
             modelName: "LongName.mlmodel",
-            placeholderScanImageName: "camera.fill"
+            placeholderScanImageName: "camera.fill", backgroundColorName: "CustomPink", cardImageName: "avocado"
         ))
         .padding()
         .background(Color(.systemGray5))
