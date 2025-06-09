@@ -26,6 +26,14 @@ struct MainTabView: View {
             backgroundColorName: "CustomPink",
             cardImageName: "mango"
         ),
+        FoodItem(
+            name: "Tomato",
+            imageName: "tomato",
+            modelName: "TomatoClassifier.mlmodel",
+            placeholderScanImageName: "camera.metering.center.weighted.average",
+            backgroundColorName: "CustomPink",
+            cardImageName: "tomato"
+        ),
         
 
         // FoodItem(name: "Apple", imageName: "apple.logo", modelName: "AppleClassifier.mlmodel", placeholderScanImageName: "camera.fill"), // Example, ensure apple.logo exists or use system name
