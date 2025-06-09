@@ -12,6 +12,8 @@ struct MoreInfoPageView: View {
     let ripeness: String
     let fruitImage: String
     let backgroundColor: Color
+    @Environment(\.dismiss) var dismiss
+
     
     var body: some View {
         GeometryReader { geometry in
@@ -52,17 +54,29 @@ struct MoreInfoPageView: View {
 
                     // اطلاعات تغذیه‌ای
                     // اطلاعات تغذیه‌ای
-                    VStack(alignment: .center, spacing: 20) {
-                        Spacer(minLength: 40) // ← این خط باعث میشه بیاد پایین‌تر
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text("Nutrition")
+                            .font(.title.bold())
+                            .foregroundColor(Color.primary) // خودکار تغییر می‌کنه در دارک مود
+                            .padding(.horizontal, 20)
+                            .padding(.bottom, 4)
 
-                        NutritionRow(icon: "flame", label: "Calories", value: "89", unit: "kcal")
-                        NutritionRow(icon: "cube", label: "Sugar", value: "12.2", unit: "g")
-                        NutritionRow(icon: "takeoutbag.and.cup.and.straw", label: "Carbs", value: "22.8", unit: "g")
-                        NutritionRow(icon: "leaf", label: "Fibr", value: "2.6", unit: "g")
-                        NutritionRow(icon: "k.circle", label: "Potassium", value: "358", unit: "mg")
-
-                        Spacer(minLength: 40) // ← این هم پایین نگهش می‌داره تا فضای کافی باشه
+                        VStack(spacing: 16) {
+                            NutritionRow(icon: "flame", label: "Calories", value: "89", unit: "kcal")
+                            NutritionRow(icon: "cube", label: "Sugar", value: "12.2", unit: "g")
+                            NutritionRow(icon: "takeoutbag.and.cup.and.straw", label: "Carbs", value: "22.8", unit: "g")
+                            NutritionRow(icon: "leaf", label: "Fibr", value: "2.6", unit: "g")
+                            NutritionRow(icon: "k.circle", label: "Potassium", value: "358", unit: "mg")
+                        }
+                        .padding()
+                        .background(Color(.systemBackground)) // این رنگ در دارک مود تیره میشه خودکار
+                        .cornerRadius(16)
+                        .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 4)
+                        .padding(.horizontal)
                     }
+                    .padding(.top, 30)
+
+
                     .frame(maxWidth: .infinity)
 
                     .frame(maxWidth: .infinity)
@@ -71,8 +85,15 @@ struct MoreInfoPageView: View {
             }
             .edgesIgnoringSafeArea(.top)
         }
-        .navigationTitle("Details")
-        .navigationBarTitleDisplayMode(.inline)
+//        .navigationTitle("Details")
+//        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarLeading) {
+                Button("Done") {
+                    dismiss()
+                }
+            }
+        }
     }
 }
 
@@ -94,15 +115,16 @@ struct NutritionRow: View {
             .frame(maxWidth: .infinity, alignment: .leading)
 
             // 2. مقدار - وسط
-            Text(value)
-                .font(.headline)
-                .frame(maxWidth: .infinity, alignment: .center)
+            HStack(spacing: 4) {
+                Text(value)
+                    .font(.headline)
+                
+                Text(unit)
+                    .font(.subheadline)
+                    .foregroundColor(.gray)
+            }
+            .frame(maxWidth: .infinity, alignment: .trailing)
 
-            // 3. واحد - تراز راست با رنگ خاکستری
-            Text(unit)
-                .font(.subheadline)
-                .foregroundColor(.gray)
-                .frame(maxWidth: .infinity, alignment: .trailing)
         }
         .padding(.vertical, 6)
         .padding(.horizontal, 20)

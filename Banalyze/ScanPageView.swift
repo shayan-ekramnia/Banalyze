@@ -93,14 +93,17 @@ struct ScanPageView: View {
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showingMoreInfo) {
             if let result = classifier.scanResult {
-                MoreInfoPageView(
-                    fruitName: foodItem.name,
-                    ripeness: result.categoryName,
-                    fruitImage: foodItem.cardImageName,
-                    backgroundColor: foodItem.name.lowercased() == "banana" ? Color.yellow : Color.custompink
-                )
+                NavigationStack {
+                    MoreInfoPageView(
+                        fruitName: foodItem.name,
+                        ripeness: result.categoryName,
+                        fruitImage: foodItem.cardImageName,
+                        backgroundColor: foodItem.name.lowercased() == "banana" ? Color.yellow : Color.custompink
+                    )
+                }
             }
         }
+
 
 
         .onDisappear {
