@@ -23,7 +23,7 @@ struct MainTabView: View {
             imageName: "mango",
             modelName: "MangoClassifier.mlmodel",
             placeholderScanImageName: "camera.metering.center.weighted.average",
-            backgroundColorName: "CustomPink",
+            backgroundColorName: "Custommango",
             cardImageName: "mango"
         ),
         FoodItem(
@@ -31,7 +31,7 @@ struct MainTabView: View {
             imageName: "tomato",
             modelName: "TomatoClassifier.mlmodel",
             placeholderScanImageName: "camera.metering.center.weighted.average",
-            backgroundColorName: "CustomPink",
+            backgroundColorName: "Customtomato",
             cardImageName: "tomato"
         ),
         

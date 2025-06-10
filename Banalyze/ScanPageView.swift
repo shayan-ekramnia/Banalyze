@@ -98,7 +98,8 @@ struct ScanPageView: View {
                         fruitName: foodItem.name,
                         ripeness: result.categoryName,
                         fruitImage: foodItem.cardImageName,
-                        backgroundColor: foodItem.name.lowercased() == "banana" ? Color.yellow : Color.custompink
+                        backgroundColor: foodItem.backgroundColor
+
                     )
                 }
             }

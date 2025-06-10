@@ -10,26 +10,27 @@ import SwiftUI
 struct FoodItemCard: View {
     let foodItem: FoodItem
 
-    var backgroundColorName: String { foodItem.backgroundColorName }
+
     var cardImageName: String { foodItem.cardImageName }
 
 
-    var backgroundColor: Color {
-        switch foodItem.name.lowercased() {
-        case "banana":
-            return Color.yellow
-        case "avocado":
-            return Color.custompink
-        default:
-            return Color.gray
-        }
-    }
+//    var backgroundColor: Color {
+//        switch foodItem.name.lowercased() {
+//        case "banana":
+//            return Color.yellow
+//        case "avocado":
+//            return Color.custompink
+//        default:
+//            return Color.gray
+//        }
+//    }
 
     var body: some View {
         ZStack {
-            backgroundColor
+            foodItem.backgroundColor
                 .cornerRadius(16)
                 .shadow(color: Color.black.opacity(0.1), radius: 5, x: 0, y: 4)
+
 
             VStack(spacing: 12) {
                 Image(foodItem.imageName)
@@ -72,7 +73,7 @@ struct FoodItemCard_Previews: PreviewProvider {
             name: "Very Long Food Item Name That Might Overflow",
             imageName: "circle.hexagongrid.fill",
             modelName: "LongName.mlmodel",
-            placeholderScanImageName: "camera.fill", backgroundColorName: "CustomPink", cardImageName: "avocado"
+            placeholderScanImageName: "camera.fill", backgroundColorName: "Custompink", cardImageName: "avocado"
         ))
         .padding()
         .background(Color(.systemGray5))
