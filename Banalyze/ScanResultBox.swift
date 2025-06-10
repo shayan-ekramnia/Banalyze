@@ -17,14 +17,20 @@ struct ScanResultBox: View {
             // 🔹 محتوای اصلی باکس
             VStack(spacing: 12) {
                 HStack(alignment: .center, spacing: 12) {
-                    Image(systemName: result.imageName)
+                    Image(foodItem.cardImageName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 48, height: 48)
                         .padding(10)
                         .background(Color.green.opacity(0.1))
                         .clipShape(Circle())
-                        .foregroundColor(.green)
+//                        .resizabl()
+                        .scaledToFit()
+                        .frame(width: 48, height: 48)
+                        .padding(10)
+                        .background(Color.green.opacity(0.1))
+                        .clipShape(Circle())
+//                        .foregroundColor(.green)
                     
                     VStack(alignment: .leading, spacing: 4) {
                         Text(result.categoryName)
