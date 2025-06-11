@@ -5,6 +5,13 @@
 //  Created by Shayan Ekramnia on 27/05/25.
 //
 
+//
+//  ScanResultBox.swift
+//  Banalyze
+//
+//  Created by Shayan Ekramnia on 27/05/25.
+//
+
 import SwiftUI
 
 struct ScanResultBox: View {
@@ -36,10 +43,11 @@ struct ScanResultBox: View {
                         Text(result.categoryName)
                             .font(.headline)
                         
-                        Text(result.shortDescription)
+                        Text(result.shelfStorageLife)
                             .font(.subheadline)
                             .foregroundColor(.gray)
                             .lineLimit(2)
+
                     }
                     
                     Spacer()
@@ -79,13 +87,16 @@ struct ScanResultBox: View {
 
 #if DEBUG
 struct ScanResultBox_Previews: PreviewProvider {
-    static let sampleResult = ScannedFoodResult(
-        foodName: "Banana",
-        categoryName: "Ripe Banana (Preview)",
-        shortDescription: "This banana looks perfectly ripe and ready for a preview.",
-        detailedInfo: "Detailed nutrition and benefits would appear here in the full app.",
-        imageName: "checkmark.circle.fill" // Use an actual SF Symbol
-    )
+    static let sampleResult =
+        ScannedFoodResult(
+            foodName: "Banana",
+            categoryName: "Ripe Banana (Preview)",
+            shortDescription: "This banana looks perfectly ripe and ready for a preview.",
+            detailedInfo: "Detailed nutrition and benefits would appear here in the full app.",
+            imageName: "checkmark.circle.fill",
+            shelfStorageLife: "2–3 days at room temp, refrigerate to extend"
+        )
+
     static let sampleFoodItem = FoodItem(
         name: "Banana",
         imageName: "line.3.crossed.swirl.circle.fill",

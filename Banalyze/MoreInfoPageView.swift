@@ -8,25 +8,22 @@
 import SwiftUI
 
 struct MoreInfoPageView: View {
-    let fruitName: String
-    let ripeness: String
-    let fruitImage: String
+    let result: ScannedFoodResult
     let backgroundColor: Color
     @Environment(\.dismiss) var dismiss
 
-    
     var body: some View {
         GeometryReader { geometry in
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(spacing: 0) {
-                    
+
                     // بکگراند رنگی + عکس
                     ZStack {
                         backgroundColor
                             .ignoresSafeArea(edges: .top)
                             .frame(height: 300)
 
-                        Image(fruitImage)
+                        Image(result.imageName)
                             .resizable()
                             .aspectRatio(contentMode: .fit)
                             .frame(width: 160, height: 160)
@@ -35,14 +32,13 @@ struct MoreInfoPageView: View {
                     }
                     .frame(maxWidth: .infinity, maxHeight: 300)
 
-                    
                     // لیبل ripeness (وسط و چسبیده بین دوتا سکشن)
-                    Text(ripeness.uppercased())
+                    Text(result.categoryName.uppercased())
                         .font(.title3)
                         .fontWeight(.semibold)
                         .padding(.horizontal, 24)
                         .padding(.vertical, 10)
-                        .background(.ultraThinMaterial) // یا Color.secondary.opacity(0.2) برای بک‌آپ
+                        .background(.ultraThinMaterial)
                         .overlay(
                             Capsule()
                                 .stroke(Color.gray.opacity(0.3), lineWidth: 1)
@@ -52,12 +48,17 @@ struct MoreInfoPageView: View {
                         .offset(y: -20)
                         .zIndex(1)
 
-                    // اطلاعات تغذیه‌ای
+                    // 🔹 اضافه کردن shelfStorageLife
+                    Text("Storage: \(result.shelfStorageLife)")
+                        .font(.subheadline)
+                        .foregroundColor(.gray)
+                        .padding(.horizontal)
+
                     // اطلاعات تغذیه‌ای
                     VStack(alignment: .leading, spacing: 16) {
                         Text("Nutrition")
                             .font(.title.bold())
-                            .foregroundColor(Color.primary) // خودکار تغییر می‌کنه در دارک مود
+                            .foregroundColor(Color.primary)
                             .padding(.horizontal, 20)
                             .padding(.bottom, 4)
 
@@ -69,24 +70,18 @@ struct MoreInfoPageView: View {
                             NutritionRow(icon: "k.circle", label: "Potassium", value: "358", unit: "mg")
                         }
                         .padding()
-                        .background(Color(.systemBackground)) // این رنگ در دارک مود تیره میشه خودکار
+                        .background(Color(.systemBackground))
                         .cornerRadius(16)
                         .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 4)
                         .padding(.horizontal)
                     }
                     .padding(.top, 30)
-
-
-                    .frame(maxWidth: .infinity)
-
                     .frame(maxWidth: .infinity)
                 }
                 .frame(width: geometry.size.width)
             }
             .edgesIgnoringSafeArea(.top)
         }
-//        .navigationTitle("Details")
-//        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .navigationBarLeading) {
                 Button("Done") {
@@ -105,7 +100,6 @@ struct NutritionRow: View {
 
     var body: some View {
         HStack {
-            // 1. آیکن و لیبل - تراز چپ
             HStack(spacing: 8) {
                 Image(systemName: icon)
                     .frame(width: 24)
@@ -114,25 +108,20 @@ struct NutritionRow: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
-            // 2. مقدار - وسط
             HStack(spacing: 4) {
                 Text(value)
                     .font(.headline)
-                
                 Text(unit)
                     .font(.subheadline)
                     .foregroundColor(.gray)
             }
             .frame(maxWidth: .infinity, alignment: .trailing)
-
         }
         .padding(.vertical, 6)
         .padding(.horizontal, 20)
         .background(Color(.systemBackground))
     }
 }
-
-// MARK: - Corner Radius Extension
 
 import UIKit
 
@@ -156,11 +145,6 @@ struct RoundedCorner: Shape {
     }
 }
 
-    
-
-
-// Add this at the end of MoreInfoPageView.swift
-
 #if DEBUG
 struct MoreInfoPageView_Previews: PreviewProvider {
     static let sampleResult = ScannedFoodResult(
@@ -168,19 +152,16 @@ struct MoreInfoPageView_Previews: PreviewProvider {
         categoryName: "Perfectly Ripe Avocado (Preview)",
         shortDescription: "This avocado is at its peak ripeness, ideal for a preview.",
         detailedInfo: "Avocados are rich in healthy fats, fiber, and various vitamins.\n\nNutritional Value (Preview):\n- Calories: ~160\n- Fat: ~15g\n- Fiber: ~7g\n\nHealth Benefits (Preview):\n- Heart-healthy.\n- Good for digestion.",
-        imageName: "leaf.fill" // Use an actual SF Symbol
+        imageName: "leaf.fill",
+        shelfStorageLife: "1–3 days at room temp, refrigerate to extend"
     )
 
     static var previews: some View {
-        // MoreInfoPageView is designed to be presented, often in a NavigationView.
         MoreInfoPageView(
-            fruitName: sampleResult.categoryName,
-            ripeness: "Ripe",
-            fruitImage: sampleResult.imageName,
+            result: sampleResult,
             backgroundColor: .pink
         )
-
-            .previewDisplayName("More Info Page")
+        .previewDisplayName("More Info Page")
     }
 }
 #endif

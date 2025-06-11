@@ -15,4 +15,5 @@ struct ScannedFoodResult: Identifiable {
     let shortDescription: String // A brief description of the category.
     let detailedInfo: String // Detailed information including nutrition, benefits, etc.
     let imageName: String // Image representing the scanned category.
+    let shelfStorageLife: String // ✅ NEW: Shelf life info from the database
 }

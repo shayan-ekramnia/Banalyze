@@ -95,11 +95,8 @@ struct ScanPageView: View {
             if let result = classifier.scanResult {
                 NavigationStack {
                     MoreInfoPageView(
-                        fruitName: foodItem.name,
-                        ripeness: result.categoryName,
-                        fruitImage: foodItem.cardImageName,
+                        result: result,
                         backgroundColor: foodItem.backgroundColor
-
                     )
                 }
             }
@@ -152,8 +149,10 @@ struct ScanPageView: View {
                             categoryName: "Ripe Banana (Preview)",
                             shortDescription: "This is a preview of a ripe banana.",
                             detailedInfo: "Detailed preview information about ripe bananas would go here, including nutritional facts and benefits.",
-                            imageName: "checkmark.circle.fill" // Ensure this SF Symbol exists
+                            imageName: "checkmark.circle.fill",
+                            shelfStorageLife: "2–3 days at room temp, refrigerate to extend"
                         ),
+
                         foodItemNameForMock: sampleFoodItem.name
                                                       )
                 )
