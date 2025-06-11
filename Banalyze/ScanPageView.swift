@@ -95,9 +95,12 @@ struct ScanPageView: View {
             if let result = classifier.scanResult {
                 NavigationStack {
                     MoreInfoPageView(
-                        result: result,
+                        fruitName: result.foodName,
+                        ripeness: result.categoryName,
+                        fruitImage: foodItem.cardImageName,
                         backgroundColor: foodItem.backgroundColor
                     )
+
                 }
             }
         }

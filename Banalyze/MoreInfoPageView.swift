@@ -5,10 +5,13 @@
 //  Created by Shayan Ekramnia on 27/05/25.
 //
 
+
 import SwiftUI
 
 struct MoreInfoPageView: View {
-    let result: ScannedFoodResult
+    let fruitName: String
+    let ripeness: String
+    let fruitImage: String
     let backgroundColor: Color
     @Environment(\.dismiss) var dismiss
 
@@ -16,14 +19,12 @@ struct MoreInfoPageView: View {
         GeometryReader { geometry in
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(spacing: 0) {
-
-                    // بکگراند رنگی + عکس
                     ZStack {
                         backgroundColor
                             .ignoresSafeArea(edges: .top)
                             .frame(height: 300)
 
-                        Image(result.imageName)
+                        Image(fruitImage)
                             .resizable()
                             .aspectRatio(contentMode: .fit)
                             .frame(width: 160, height: 160)
@@ -32,8 +33,7 @@ struct MoreInfoPageView: View {
                     }
                     .frame(maxWidth: .infinity, maxHeight: 300)
 
-                    // لیبل ripeness (وسط و چسبیده بین دوتا سکشن)
-                    Text(result.categoryName.uppercased())
+                    Text(ripeness.uppercased())
                         .font(.title3)
                         .fontWeight(.semibold)
                         .padding(.horizontal, 24)
@@ -48,13 +48,11 @@ struct MoreInfoPageView: View {
                         .offset(y: -20)
                         .zIndex(1)
 
-                    // 🔹 اضافه کردن shelfStorageLife
-                    Text("Storage: \(result.shelfStorageLife)")
+                    Text("Storage: \(shelfStorageLife(for: fruitName, ripeness: ripeness))")
                         .font(.subheadline)
                         .foregroundColor(.gray)
                         .padding(.horizontal)
 
-                    // اطلاعات تغذیه‌ای
                     VStack(alignment: .leading, spacing: 16) {
                         Text("Nutrition")
                             .font(.title.bold())
@@ -63,11 +61,13 @@ struct MoreInfoPageView: View {
                             .padding(.bottom, 4)
 
                         VStack(spacing: 16) {
-                            NutritionRow(icon: "flame", label: "Calories", value: "89", unit: "kcal")
-                            NutritionRow(icon: "cube", label: "Sugar", value: "12.2", unit: "g")
-                            NutritionRow(icon: "takeoutbag.and.cup.and.straw", label: "Carbs", value: "22.8", unit: "g")
-                            NutritionRow(icon: "leaf", label: "Fibr", value: "2.6", unit: "g")
-                            NutritionRow(icon: "k.circle", label: "Potassium", value: "358", unit: "mg")
+                            let nutrition = getNutritionInfo(for: fruitName, ripeness: ripeness)
+
+                            NutritionRow(icon: "flame", label: "Calories", value: nutrition["calories"] ?? "—", unit: "kcal")
+                            NutritionRow(icon: "cube", label: "Sugar", value: nutrition["sugar"] ?? "—", unit: "g")
+                            NutritionRow(icon: "takeoutbag.and.cup.and.straw", label: "Carbs", value: nutrition["carbs"] ?? "—", unit: "g")
+                            NutritionRow(icon: "leaf", label: "Fibr", value: nutrition["fibr"] ?? "—", unit: "g")
+                            NutritionRow(icon: "k.circle", label: "Potassium", value: nutrition["potassium"] ?? "—", unit: "mg")
                         }
                         .padding()
                         .background(Color(.systemBackground))
@@ -122,46 +122,3 @@ struct NutritionRow: View {
         .background(Color(.systemBackground))
     }
 }
-
-import UIKit
-
-extension View {
-    func cornerRadius(_ radius: CGFloat, corners: UIRectCorner) -> some View {
-        clipShape(RoundedCorner(radius: radius, corners: corners))
-    }
-}
-
-struct RoundedCorner: Shape {
-    var radius: CGFloat
-    var corners: UIRectCorner
-
-    func path(in rect: CGRect) -> Path {
-        let path = UIBezierPath(
-            roundedRect: rect,
-            byRoundingCorners: corners,
-            cornerRadii: CGSize(width: radius, height: radius)
-        )
-        return Path(path.cgPath)
-    }
-}
-
-#if DEBUG
-struct MoreInfoPageView_Previews: PreviewProvider {
-    static let sampleResult = ScannedFoodResult(
-        foodName: "Avocado",
-        categoryName: "Perfectly Ripe Avocado (Preview)",
-        shortDescription: "This avocado is at its peak ripeness, ideal for a preview.",
-        detailedInfo: "Avocados are rich in healthy fats, fiber, and various vitamins.\n\nNutritional Value (Preview):\n- Calories: ~160\n- Fat: ~15g\n- Fiber: ~7g\n\nHealth Benefits (Preview):\n- Heart-healthy.\n- Good for digestion.",
-        imageName: "leaf.fill",
-        shelfStorageLife: "1–3 days at room temp, refrigerate to extend"
-    )
-
-    static var previews: some View {
-        MoreInfoPageView(
-            result: sampleResult,
-            backgroundColor: .pink
-        )
-        .previewDisplayName("More Info Page")
-    }
-}
-#endif
